@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Habib</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ffb86b; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:linear-gradient(180deg,#071024 0%,#07182a 60%), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a3db4ca8c0f7b3f0d7f8f7ce1d6f7c1') no-repeat center/cover; color:#e6eef8}
+    header{display:flex;align-items:center;justify-content:space-between;padding:28px 40px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff7ab6);display:flex;align-items:center;justify-content:center;font-weight:800;color:#062134}
+    h1{font-size:28px;margin:0}
+    .sub{color:var(--muted);font-size:14px}
+    .container{max-width:1100px;margin:30px auto;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
+
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:28px}
+    .card{background:var(--card);padding:22px;border-radius:12px}
+
+    .hero{display:flex;flex-direction:column;gap:12px}
+    .name{font-size:40px;font-weight:800;letter-spacing: -1px}
+    .headline{font-size:16px;color:var(--muted)}
+
+    .countdown{display:flex;gap:12px;margin-top:8px}
+    .countdown .box{background:var(--glass);padding:12px 16px;border-radius:10px;text-align:center;min-width:72px}
+    .box .num{font-weight:700;font-size:20px}
+    .box .lbl{font-size:12px;color:var(--muted)}
+
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff7ab6);color:#062134}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#eaf3ff}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    .right{display:flex;flex-direction:column;gap:16px}
+
+    /* cake */
+    .cake-wrap{display:flex;align-items:center;justify-content:center;padding:10px}
+    .cake{width:320px;height:220px;position:relative}
+    .cake .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+    .cake .layer.one{bottom:0;width:260px;height:90px;background:#ffd6a5;box-shadow:0 6px 0 #e6a76a}
+    .cake .layer.two{bottom:72px;width:220px;height:70px;background:#fff1f3;box-shadow:0 6px 0 #f4c7d1}
+    .cake .frost{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;width:230px;height:28px;background:linear-gradient(90deg,#ff7ab6,#ffd6a5);border-radius:20px}
+    .candle{position:absolute;left:50%;transform:translateX(-50%);bottom:158px;display:flex;gap:10px}
+    .candle div{width:8px;height:28px;border-radius:4px;background:#fff3;position:relative}
+    .flame{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:12px;height:20px;border-radius:8px;background:radial-gradient(circle at 40% 30%,#ffd86b,#ff7ab6 60%);animation:flicker 1s infinite}
+    @keyframes flicker{0%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(0.85)}100%{transform:translateX(-50%) scale(1)} }
+
+    /* confetti canvas */
+    #confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:60}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;color:var(--muted)}
+
+    /* responsive */
+    @media(max-width:900px){.grid{grid-template-columns:1fr;}.right{order:2}}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <header>
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>
+        <h1>Happy Birthday — Habib</h1>
+        <div class="sub">A tasteful, professional celebration page</div>
+      </div>
+    </div>
+    <div class="sub">Made with ❤️ — share the link</div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <div class="hero">
+          <div class="name">Habib — celebrate in style</div>
+          <div class="headline">We're gathering to celebrate Habib's birthday. Join us for cake, music, and memories.</div>
+
+          <div class="countdown" id="countdown">
+            <div class="box"><div class="num" id="days">0</div><div class="lbl">Days</div></div>
+            <div class="box"><div class="num" id="hours">0</div><div class="lbl">Hours</div></div>
+            <div class="box"><div class="num" id="mins">0</div><div class="lbl">Minutes</div></div>
+            <div class="box"><div class="num" id="secs">0</div><div class="lbl">Seconds</div></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="openRSVP()">RSVP</button>
+            <button class="btn ghost" onclick="sharePage()">Share</button>
+          </div>
+
+          <div class="gallery" aria-label="Photos of Habib">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b2c3a6c8d1a2b3c4d5e6f7a8b9c0d1e" alt="photo-1">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f9d8b3c6a7b8c9d0e1f2a3b4c5d6e7f" alt="photo-2">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6" alt="photo-3">
+          </div>
+
+          <p style="color:var(--muted);margin-top:14px">Venue: The Garden Hall • Date: <strong id="eventDateText">Dec 25, 2025</strong> • Time: 7:00 PM</p>
+
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="card cake-wrap">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>Birthday Cake</strong>
+              <span style="color:var(--muted);font-size:13px">Make a wish ✨</span>
+            </div>
+            <div class="cake" role="img" aria-label="Animated birthday cake">
+              <div class="layer one"></div>
+              <div class="layer two"></div>
+              <div class="frost"></div>
+              <div class="candle" style="left:50%">
+                <div style="background:#fff3"><div class="flame"></div></div>
+                <div style="background:#fff3"><div class="flame" style="animation-duration:0.9s"></div></div>
+                <div style="background:#fff3"><div class="flame" style="animation-duration:1.1s"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Details & RSVP</strong>
+          <p style="color:var(--muted);font-size:14px">Please RSVP so we can plan seating & cake. You can RSVP using the button above or send a quick email.</p>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <input id="nameInput" placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:#eaf3ff">
+            <button class="btn primary" onclick="submitRSVP()">Send</button>
+          </div>
+          <div id="rsvpMsg" style="color:var(--muted);font-size:13px;margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <strong>Playlist</strong>
+          <p style="color:var(--muted);font-size:14px">Curated tracks ready — add a song suggestion in the RSVP message.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div style="margin-top:20px;text-align:center;color:var(--muted)">Powered by thoughtful design • Save or share this page</div>
+  </main>
+
+  <footer>
+    <div>© Habib's Celebration</div>
+    <div>Built for GitHub Pages — one file</div>
+  </footer>
+
+  <script>
+    // --- Set event date here ---
+    const eventDate = new Date('2025-12-25T19:00:00'); // change as needed
+    document.getElementById('eventDateText').textContent = eventDate.toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'});
+
+    // Countdown
+    function updateCountdown(){
+      const now = new Date();
+      const diff = Math.max(0, eventDate - now);
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor(diff / (1000*60*60) % 24);
+      const mins = Math.floor(diff / (1000*60) % 60);
+      const secs = Math.floor(diff / 1000 % 60);
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+      document.getElementById('mins').textContent = mins.toString().padStart(2,'0');
+      document.getElementById('secs').textContent = secs.toString().padStart(2,'0');
+    }
+    setInterval(updateCountdown, 500); updateCountdown();
+
+    // Simple RSVP handler (mailto fallback)
+    function openRSVP(){
+      const subject = encodeURIComponent('RSVP for Habib\'s Birthday');
+      const body = encodeURIComponent('Hi — I would like to RSVP for Habib\\'s birthday.\n\nName: \nNumber of guests: \nMessage: ');
+      window.location.href = `mailto:habib.rsvp@example.com?subject=${subject}&body=${body}`;
+    }
+    function submitRSVP(){
+      const name = document.getElementById('nameInput').value.trim();
+      if(!name){document.getElementById('rsvpMsg').textContent='Please enter your name.';return}
+      // Simulate send
+      document.getElementById('rsvpMsg').textContent = `Thanks, ${name}! We received your RSVP (this demo uses mailto).`;
+      // trigger mail client as well
+      const subject = encodeURIComponent('RSVP for Habib\'s Birthday');
+      const body = encodeURIComponent(`Name: ${name}\nMessage: RSVP from site`);
+      window.location.href = `mailto:habib.rsvp@example.com?subject=${subject}&body=${body}`;
+    }
+
+    function sharePage(){
+      if(navigator.share){
+        navigator.share({title: 'Happy Birthday Habib', text: 'Join us to celebrate Habib!', url: location.href}).catch(()=>{});
+      } else {
+        navigator.clipboard.writeText(location.href).then(()=>alert('Link copied to clipboard'));
+      }
+    }
+
+    // --- Confetti (lightweight) ---
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let W = confettiCanvas.width = window.innerWidth;
+    let H = confettiCanvas.height = window.innerHeight;
+    window.addEventListener('resize', ()=>{W=confettiCanvas.width=window.innerWidth;H=confettiCanvas.height=window.innerHeight});
+
+    const pieces = [];
+    const colors = ['#ff7ab6','#ffd86b','#7be0ff','#8affc1','#c7baff'];
+    function initConfetti(){
+      for(let i=0;i<120;i++){
+        pieces.push({x:Math.random()*W,y:Math.random()*-H,vy:Math.random()*1+1,vx:Math.random()*2-1,angle:Math.random()*360,size:Math.random()*8+6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360});
+      }
+    }
+    function render(){
+      ctx.clearRect(0,0,W,H);
+      for(const p of pieces){
+        p.x += p.vx; p.y += p.vy; p.vy += 0.01; p.rot += 4;
+        if(p.y>H+20){p.y=-20; p.x=Math.random()*W}
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+        ctx.restore();
+      }
+      requestAnimationFrame(render);
+    }
+    initConfetti(); render();
+  </script>
+</body>
+</html>
